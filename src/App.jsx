@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Saludo from "./componentes/saludo";
 import ContactoCard from "./componentes/ContactoCard";
+import Formulario from "./formulario";
 import "./App.css";
 
 const contactosIniciales = [
@@ -30,11 +31,9 @@ const contactosIniciales = [
 const formularioVacio = {
   nombre: "",
   apellido: "",
-  telefono: "",
+  telefono: "", 
   etiqueta: "Aprendiz",
 };
-
-
 function App() {
   const [contactos, setContactos] = useState(() => {
     if (typeof window === "undefined") return contactosIniciales;
@@ -168,43 +167,14 @@ function App() {
       </div>
 
       <div className="main-grid">
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <h2>{editandoId ? "Editar contacto" : "Agregar contacto"}</h2>
-          <div className="form-grid">
-            <label>
-              <span>Nombre</span>
-              <input name="nombre" value={formulario.nombre} onChange={handleChange} placeholder="Ej. Laura" />
-            </label>
-            <label>
-              <span>Apellido</span>
-              <input name="apellido" value={formulario.apellido} onChange={handleChange} placeholder="Ej. Gómez" />
-            </label>
-            <label>
-              <span>Teléfono</span>
-              <input name="telefono" value={formulario.telefono} onChange={handleChange} placeholder="Ej. 300 000 0000" />
-            </label>
-            <label>
-              <span>Etiqueta</span>
-              <select name="etiqueta" value={formulario.etiqueta} onChange={handleChange}>
-                <option value="Aprendiz">Aprendiz</option>
-                <option value="Instructor">Instructor</option>
-                <option value="Acudiente">Acudiente</option>
-                <option value="Amig@">Amig@</option>
-              </select>
-            </label>
-          </div>
-
-          <div className="form-actions">
-            <button type="submit">{editandoId ? "Actualizar contacto" : "Guardar contacto"}</button>
-            {editandoId ? (
-              <button type="button" className="cancel-btn" onClick={handleCancelar}>
-                Cancelar
-              </button>
-            ) : null}
-          </div>
-
-          {mensaje ? <p className="form-message">{mensaje}</p> : null}
-        </form>
+        <Formulario
+          formulario={formulario}
+          editandoId={editandoId}
+          mensaje={mensaje}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onCancelar={handleCancelar}
+        />
 
         <section className="contact-list">
           {contactos.map((contacto) => (
