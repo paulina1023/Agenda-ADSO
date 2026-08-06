@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import Saludo from "./componentes/saludo";
 import ContactoCard from "./componentes/ContactoCard";
 import Formulario from "./formulario";
-// `App.css` removed — styles migrated to Tailwind (`src/index.css`).
 
 const contactosIniciales = [
   {
@@ -158,56 +157,64 @@ function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-pink-25 py-8">
-      <div className="app-shell container mx-auto max-w-5xl p-6">
-      <header className="app-header">
-        <div className="header-left">
-          <p className="eyebrow">Agenda ADSO</p>
-          <div className="header-title">
-            <h1>
-              Contactos <span className="highlight">y usuarios</span>
-            </h1>
-            <p className="kicker"></p>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
+        <section className="grid gap-8 rounded-[2rem] bg-gradient-to-r from-rose-100 via-rose-50 to-rose-100 p-8 text-rose-900 shadow-2xl shadow-rose-100/30 sm:grid-cols-[1.3fr_minmax(280px,0.9fr)] animate-fade-in-up">
+          <div className="space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-rose-500/70 animate-fade-in delay-100">Agenda ADSO</p>
+            <h1 className="text-4xl font-semibold leading-tight sm:text-5xl animate-fade-in delay-200">Contactos <span className="block text-rose-700/90">y usuarios</span></h1>
+            <div className="grid gap-3">
+              <div className="rounded-[1.5rem] bg-white/90 p-5 ring-1 ring-white/40 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg animate-soft-zoom">
+                <p className="text-sm uppercase tracking-[0.24em] text-rose-600">Contactos</p>
+                <p className="mt-3 text-3xl font-semibold text-rose-900">{contactos.length}</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </header>
-
-      <Saludo />
-
-      <div className="stats-row flex gap-4 justify-center mb-4">
-        <div className="stat-badge bg-white px-4 py-3 rounded-xl shadow flex flex-col items-center border">
-          <span className="stat-number text-xl font-bold text-pink-600">{contactos.length}</span>
-          <span className="stat-label text-sm text-gray-500">contactos</span>
-        </div>
-        {orderedEtiquetas.map((etiqueta) => (
-          <div className="stat-badge bg-white px-4 py-3 rounded-xl shadow flex flex-col items-center border" key={etiqueta}>
-            <span className="stat-number text-xl font-bold text-pink-600">{countsByEtiqueta[etiqueta]}</span>
-            <span className="stat-label text-sm text-gray-500">{etiqueta}</span>
+          <div className="rounded-[2rem] bg-white/90 p-6 shadow-lg shadow-rose-100/30 ring-1 ring-white/40 backdrop-blur-sm">
+            <Saludo />
           </div>
-        ))}
-      </div>
-
-      <div className="main-grid grid md:grid-cols-2 gap-6 items-start">
-        <Formulario
-          formulario={formulario}
-          editandoId={editandoId}
-          mensaje={mensaje}
-          onChange={handleChange}
-          onSubmit={handleSubmit}
-          onCancelar={handleCancelar}
-        />
-
-        <section className="contact-list space-y-4">
-          {contactos.map((contacto) => (
-            <ContactoCard
-              key={contacto.id}
-              {...contacto}
-              onEditar={() => handleEditar(contacto)}
-              onEliminar={() => handleEliminar(contacto.id)}
-            />
-          ))}
         </section>
-      </div>
+
+        <section className="mt-10 grid gap-6 xl:grid-cols-[420px_1fr]">
+          <div className="space-y-6">
+            <div className="sticky top-8 rounded-[2rem] bg-white p-6 shadow-xl shadow-slate-200/40 ring-1 ring-slate-200/80">
+              <Formulario
+                formulario={formulario}
+                editandoId={editandoId}
+                mensaje={mensaje}
+                onChange={handleChange}
+                onSubmit={handleSubmit}
+                onCancelar={handleCancelar}
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {orderedEtiquetas.map((etiqueta) => (
+                <div
+                  key={etiqueta}
+                  className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/40"
+                >
+                  <p className="text-sm uppercase tracking-[0.22em] text-slate-500">{etiqueta}</p>
+                  <p className="mt-3 text-3xl font-semibold text-slate-900">{countsByEtiqueta[etiqueta]}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-4">
+              {contactos.map((contacto) => (
+                <ContactoCard
+                  key={contacto.id}
+                  {...contacto}
+                  onEditar={() => handleEditar(contacto)}
+                  onEliminar={() => handleEliminar(contacto.id)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

@@ -1,27 +1,25 @@
 import React from 'react';
 
 function Saludo() {
-  let curso = "React";
+  const curso = "React";
 
   return (
-    <section className="w-full mb-6">
-      <div className="rounded-2xl p-6 bg-gradient-to-r from-pink-100 via-white to-indigo-50 shadow-xl border border-pink-200">
-        <div className="flex items-center gap-4">
-          <div className="p-3 rounded-full bg-white shadow-md">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-              <path d="M12 2L15 8H9L12 2Z" fill="#ec4899"/>
-              <path d="M12 22L9 16H15L12 22Z" fill="#7c3aed"/>
-              <circle cx="12" cy="12" r="3" fill="#f97316"/>
-            </svg>
-          </div>
-
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900">Bienvenido al curso de <span className="text-pink-600">{curso}</span> 💻</h2>
-            <p className="text-sm text-gray-600">Crea y gestiona contactos usando React + Tailwind</p>
-          </div>
+    <div className="rounded-[1.75rem] bg-gradient-to-br from-rose-100 via-rose-50 to-rose-100 p-6 shadow-2xl shadow-rose-100/20 text-rose-900 ring-1 ring-white/20 animate-fade-in-up">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-rose-500/80">Bienvenida</p>
+          <h2 className="mt-3 text-3xl font-semibold leading-tight text-rose-900">
+            Bienvenido al curso de <span className="text-rose-800">{curso}</span>
+          </h2>
+        </div>
+        <div className="inline-flex items-center rounded-full bg-white/30 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-rose-800 ring-1 ring-white/20">
+          ADSO v4
         </div>
       </div>
-    </section>
+      <p className="mt-4 text-sm text-cyan-100/85">
+        
+      </p>
+    </div>
   );
 }
 

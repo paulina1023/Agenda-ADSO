@@ -1,0 +1,521 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+
+:root {
+  --bg-dark: #fff7f9;
+  --bg-card: rgba(255, 248, 250, 0.92);
+  --pink: #e96d92;
+  --pink-soft: #f4c8d7;
+  --rose: #c96b86;
+  --nude: #e8c7b5;
+  --text: #4f2f3c;
+  --muted: #7a5963;
+  --border: rgba(180, 114, 135, 0.22);
+  --danger: #c95a6c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. ESTILOS BASE & ANIMACIONES
+   ========================================================================== */
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(233, 109, 146, 0.16), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(232, 199, 181, 0.28), transparent 35%),
+    linear-gradient(135deg, #fff8fb, #fdf2f6, #fff7f9);
+}
+
+#root {
+  width: 100%;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   3. LAYOUT & ENCABEZADO PRINCIPAL (APP SHELL)
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1040px;
+  margin: 0 auto;
+  animation: aparecer 0.8s ease;
+}
+
+/* --- Centrado del Encabezado Completo --- */
+.app-header {
+  display: flex;
+  flex-direction: column; /* Apila todo en columna */
+  align-items: center;    /* Centra los bloques horizontalmente */
+  text-align: center;     /* Centra los textos internos */
+  gap: 16px;
+  width: 100%;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.header-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Centrado de la tarjeta de Saludo */
+.card-saludo {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.card-saludo h2 {
+  justify-content: center; /* Centra el texto con el badge de React */
+}
+
+/* Centrado de la fila de contadores/estadísticas */
+.stats,
+.stats-row {
+  justify-content: center;
+  width: 100%;
+}
+/* Elementos de Texto del Header */
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(79, 47, 60, 0.7);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  color: var(--text);
+}
+
+.subtitulo {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.highlight {
+  display: inline-block;
+ 
+  padding: 2px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  line-height: 1.2;
+  box-shadow: none; /* Quitamos sombras pesadas que distorsionan el texto */
+}
+/* ==========================================================================
+   4. ESTADÍSTICAS & INSIGNIAS (STATS)
+   ========================================================================== */
+
+.stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+
+.stat-badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 84px;
+  margin-left: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff2f6, #fce8ef);
+  box-shadow: 0 8px 18px rgba(201, 107, 134, 0.10);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-badge:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(201, 107, 134, 0.14);
+}
+
+.stat-number {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   5. FORMULARIO DE CONTACTO
+   ========================================================================== */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.2fr) minmax(380px, 1.4fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fff7fb, #fceff4);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgba(201, 107, 134, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(201, 107, 134, 0.16);
+}
+
+.contact-form h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.form-grid input,
+.form-grid select {
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 107, 134, 0.28);
+  border-radius: 12px;
+  font: inherit;
+  color: var(--text);
+  background: #fffdfd;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(233, 109, 146, 0.15);
+}
+
+.form-grid input[type="email"] {
+  background: linear-gradient(135deg, #fffdfd, #fff7fa);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-actions button {
+  width: fit-content;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 107, 134, 0.22);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, var(--pink), var(--rose));
+  box-shadow: 0 8px 16px rgba(201, 107, 134, 0.2);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(201, 107, 134, 0.24);
+}
+
+.cancel-btn {
+  color: var(--text) !important;
+  background: #f7e4ea !important;
+}
+
+.form-message {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--rose);
+}
+
+/* ==========================================================================
+   6. TARJETAS DE CONTACTO (LISTA Y CARDS)
+   ========================================================================== */
+
+.contact-list {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.card-contacto {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff9fb, #fceff4);
+  box-shadow: 0 12px 30px rgba(201, 107, 134, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-contacto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(201, 107, 134, 0.15);
+}
+
+.card-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-nombre {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.card-apellido {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--rose);
+}
+
+.card-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.card-telefono,
+.card-correo,
+.card-etiqueta {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card-telefono {
+  color: var(--text);
+  background: #fff4f7;
+  box-shadow: inset 0 0 0 1px rgba(201, 107, 134, 0.08);
+}
+
+.card-correo {
+  color: var(--rose);
+  background: rgba(233, 109, 146, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(201, 107, 134, 0.08);
+}
+
+.card-etiqueta {
+  color: var(--rose);
+  background: linear-gradient(135deg, rgba(233, 109, 146, 0.16), rgba(232, 199, 181, 0.2));
+  box-shadow: inset 0 0 0 1px rgba(201, 107, 134, 0.12);
+}
+
+/* Botones de Acción de la Tarjeta */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.card-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(201, 107, 134, 0.14);
+}
+
+.edit-btn {
+  padding: 8px 14px;
+  color: var(--rose);
+  background: rgba(233, 109, 146, 0.16);
+}
+
+.delete-btn {
+  padding: 8px 14px;
+  color: var(--danger);
+  background: rgba(201, 90, 108, 0.16);
+}
+
+/* Variantes de Color para Etiquetas (Tags) */
+.tag-aprendiz {
+  color: var(--rose);
+  background: linear-gradient(90deg, rgba(233, 109, 146, 0.12), rgba(244, 200, 215, 0.12));
+}
+
+.tag-instructor {
+  color: #2f6f3f;
+  background: linear-gradient(90deg, rgba(141, 198, 150, 0.12), rgba(210, 245, 210, 0.08));
+}
+
+.tag-acudiente {
+  color: #8b5a3c;
+  background: linear-gradient(90deg, rgba(232, 199, 181, 0.12), rgba(249, 230, 220, 0.08));
+}
+
+.tag-amig {
+  color: #5b4d7d;
+  background: linear-gradient(90deg, rgba(158, 134, 203, 0.14), rgba(223, 206, 245, 0.12));
+}
+
+.tag-default {
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   7. MEDIA QUERIES (RESPONSIVE)
+   ========================================================================== */
+
+@media (max-width: 680px) {
+  body {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-contacto {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* --- Corrección del título "Contactos y usuarios" --- */
+.header-title h1 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* --- Estilos para la tarjeta Saludo.jsx --- */
+.card-saludo {
+  background: linear-gradient(135deg, rgba(255, 247, 251, 0.9), rgba(252, 239, 244, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: 0 10px 24px rgba(201, 107, 134, 0.08);
+  max-width: 380px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-saludo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(201, 107, 134, 0.12);
+}
+
+.card-saludo h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.1rem;
+  color: var(--text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.highlight-curso {
+  background: rgba(233, 109, 146, 0.18);
+  color: var(--rose);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.card-saludo p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
