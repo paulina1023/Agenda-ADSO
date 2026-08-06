@@ -16,8 +16,8 @@ function Saludo() {
           ADSO v4
         </div>
       </div>
-      <p className="mt-4 text-sm text-cyan-100/85">
-        
+      <p className="mt-4 text-sm text-rose-700/80">
+       
       </p>
     </div>
   );

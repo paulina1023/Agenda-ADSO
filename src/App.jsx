@@ -145,15 +145,12 @@ function App() {
     const etiqueta = (c.etiqueta || "Sin etiqueta").trim();
     acc[etiqueta] = (acc[etiqueta] || 0) + 1;
     return acc;
-  }, {
-    "Amig@": 0,
-    Instructor: 0,
-  });
+  }, {});
 
-  const preferredOrder = ["Amig@", "Instructor"];
+  const preferredOrder = ["Aprendiz", "Instructor", "Acudiente", "Amig@"]; 
   const orderedEtiquetas = [
-    ...preferredOrder,
-    ...Object.keys(countsByEtiqueta).filter((k) => !preferredOrder.includes(k) && k !== "Amig@" && k !== "Instructor"),
+    ...preferredOrder.filter((etiqueta) => countsByEtiqueta[etiqueta] > 0),
+    ...Object.keys(countsByEtiqueta).filter((k) => !preferredOrder.includes(k)),
   ];
 
   return (
@@ -163,10 +160,14 @@ function App() {
           <div className="space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-rose-500/70 animate-fade-in delay-100">Agenda ADSO</p>
             <h1 className="text-4xl font-semibold leading-tight sm:text-5xl animate-fade-in delay-200">Contactos <span className="block text-rose-700/90">y usuarios</span></h1>
-            <div className="grid gap-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-[1.5rem] bg-white/90 p-5 ring-1 ring-white/40 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg animate-soft-zoom">
                 <p className="text-sm uppercase tracking-[0.24em] text-rose-600">Contactos</p>
                 <p className="mt-3 text-3xl font-semibold text-rose-900">{contactos.length}</p>
+              </div>
+              <div className="rounded-[1.5rem] bg-white/90 p-5 ring-1 ring-white/40 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg animate-soft-zoom">
+                <p className="text-sm uppercase tracking-[0.24em] text-rose-600">Etiquetas activas</p>
+                <p className="mt-3 text-3xl font-semibold text-rose-900">{orderedEtiquetas.length}</p>
               </div>
             </div>
           </div>
@@ -202,7 +203,7 @@ function App() {
               ))}
             </div>
 
-            <div className="space-y-4">
+            <div className="grid gap-4 grid-cols-1">
               {contactos.map((contacto) => (
                 <ContactoCard
                   key={contacto.id}

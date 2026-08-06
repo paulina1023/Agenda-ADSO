@@ -12,6 +12,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
+  "homepage": "https://paulina1023.github.io/Agenda-ADSO/",
   "dependencies": {
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
