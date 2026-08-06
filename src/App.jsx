@@ -158,7 +158,8 @@ function App() {
   ];
 
   return (
-    <div className="app-shell container mx-auto max-w-5xl p-6">
+    <div className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-pink-25 py-8">
+      <div className="app-shell container mx-auto max-w-5xl p-6">
       <header className="app-header">
         <div className="header-left">
           <p className="eyebrow">Agenda ADSO</p>
@@ -173,15 +174,15 @@ function App() {
 
       <Saludo />
 
-      <div className="stats-row flex gap-4 justify-center">
-        <div className="stat-badge">
-          <span className="stat-number">{contactos.length}</span>
-          <span className="stat-label">contactos</span>
+      <div className="stats-row flex gap-4 justify-center mb-4">
+        <div className="stat-badge bg-white px-4 py-3 rounded-xl shadow flex flex-col items-center border">
+          <span className="stat-number text-xl font-bold text-pink-600">{contactos.length}</span>
+          <span className="stat-label text-sm text-gray-500">contactos</span>
         </div>
         {orderedEtiquetas.map((etiqueta) => (
-          <div className="stat-badge" key={etiqueta}>
-            <span className="stat-number">{countsByEtiqueta[etiqueta]}</span>
-            <span className="stat-label">{etiqueta}</span>
+          <div className="stat-badge bg-white px-4 py-3 rounded-xl shadow flex flex-col items-center border" key={etiqueta}>
+            <span className="stat-number text-xl font-bold text-pink-600">{countsByEtiqueta[etiqueta]}</span>
+            <span className="stat-label text-sm text-gray-500">{etiqueta}</span>
           </div>
         ))}
       </div>
@@ -196,7 +197,7 @@ function App() {
           onCancelar={handleCancelar}
         />
 
-        <section className="contact-list">
+        <section className="contact-list space-y-4">
           {contactos.map((contacto) => (
             <ContactoCard
               key={contacto.id}
