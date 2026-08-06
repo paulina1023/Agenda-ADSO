@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Saludo from "./componentes/saludo";
 import ContactoCard from "./componentes/ContactoCard";
 import Formulario from "./formulario";
-import "./App.css";
+// `App.css` removed — styles migrated to Tailwind (`src/index.css`).
 
 const contactosIniciales = [
   {
