@@ -158,7 +158,7 @@ function App() {
   ];
 
   return (
-    <div className="app-shell">
+    <div className="app-shell container mx-auto max-w-5xl p-6">
       <header className="app-header">
         <div className="header-left">
           <p className="eyebrow">Agenda ADSO</p>
@@ -173,7 +173,7 @@ function App() {
 
       <Saludo />
 
-      <div className="stats-row">
+      <div className="stats-row flex gap-4 justify-center">
         <div className="stat-badge">
           <span className="stat-number">{contactos.length}</span>
           <span className="stat-label">contactos</span>
@@ -186,7 +186,7 @@ function App() {
         ))}
       </div>
 
-      <div className="main-grid">
+      <div className="main-grid grid md:grid-cols-2 gap-6 items-start">
         <Formulario
           formulario={formulario}
           editandoId={editandoId}
