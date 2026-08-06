@@ -29,6 +29,17 @@ export default function Formulario({
           />
         </label>
         <label>
+          <span>Correo</span>
+          <input
+            type="email"
+            name="correo"
+            value={formulario.correo}
+            onChange={onChange}
+            placeholder="Ej. laura@email.com"
+            autoComplete="email"
+          />
+        </label>
+        <label>
           <span>Teléfono</span>
           <input
             name="telefono"

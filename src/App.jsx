@@ -10,6 +10,7 @@ const contactosIniciales = [
     nombre: "Paulina",
     apellido: "Garzón",
     telefono: "302 339 11 47",
+    correo: "paulina@email.com",
     etiqueta: "Aprendiz",
   },
   {
@@ -17,6 +18,7 @@ const contactosIniciales = [
     nombre: "Cristian",
     apellido: "Acevedo",
     telefono: "311 543 6547",
+    correo: "cristian@email.com",
     etiqueta: "Instructor",
   },
   {
@@ -24,6 +26,7 @@ const contactosIniciales = [
     nombre: "Natalia",
     apellido: "Montoya",
     telefono: "300 221 04 31",
+    correo: "natalia@email.com",
     etiqueta: "Acudiente",
   },
 ];
@@ -31,7 +34,8 @@ const contactosIniciales = [
 const formularioVacio = {
   nombre: "",
   apellido: "",
-  telefono: "", 
+  telefono: "",
+  correo: "",
   etiqueta: "Aprendiz",
 };
 function App() {
@@ -63,8 +67,16 @@ function App() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!formulario.nombre.trim() || !formulario.apellido.trim() || !formulario.telefono.trim()) {
+    const correoTrim = formulario.correo.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formulario.nombre.trim() || !formulario.apellido.trim() || !formulario.telefono.trim() || !correoTrim) {
       setMensaje("Completa los campos obligatorios");
+      return;
+    }
+
+    if (!emailRegex.test(correoTrim)) {
+      setMensaje("Ingresa un correo válido");
       return;
     }
 
@@ -72,6 +84,7 @@ function App() {
       nombre: formulario.nombre.trim(),
       apellido: formulario.apellido.trim(),
       telefono: formulario.telefono.trim(),
+      correo: correoTrim,
       etiqueta: formulario.etiqueta.trim() || "Aprendiz",
     };
 
@@ -99,12 +112,19 @@ function App() {
       nombre: contacto.nombre,
       apellido: contacto.apellido,
       telefono: contacto.telefono,
+      correo: contacto.correo || "",
       etiqueta: contacto.etiqueta,
     });
     setMensaje("Editando contacto");
   };
 
   const handleEliminar = (id) => {
+    const confirmarEliminacion = window.confirm("¿Desea eliminar este contacto?");
+
+    if (!confirmarEliminacion) {
+      return;
+    }
+
     setContactos((prev) => prev.filter((contacto) => contacto.id !== id));
 
     if (editandoId === id) {

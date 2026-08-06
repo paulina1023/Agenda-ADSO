@@ -1,4 +1,4 @@
-export default function ContactoCard({ nombre, apellido, telefono, etiqueta, onEditar, onEliminar }) {
+export default function ContactoCard({ nombre, apellido, telefono, correo, etiqueta, onEditar, onEliminar }) {
   const tag = (etiqueta || "").toLowerCase();
   let tagClass = "tag-default";
   if (tag.includes("aprendiz")) tagClass = "tag-aprendiz";
@@ -14,6 +14,7 @@ export default function ContactoCard({ nombre, apellido, telefono, etiqueta, onE
         </div>
         <div className="card-body">
           <p className="card-telefono">{telefono} 📱</p>
+          {correo ? <p className="card-correo">{correo} ✉️</p> : null}
         </div>
       </div>
 
