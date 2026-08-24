@@ -6,6 +6,10 @@ export default function Formulario({
   onSubmit,
   onCancelar,
 }) {
+  // Verificamos si el mensaje viene como objeto { tipo: 'exito'|'error', texto: '...' } o como string simple
+  const esExito = typeof mensaje === "object" ? mensaje?.tipo === "exito" : false;
+  const textoMensaje = typeof mensaje === "object" ? mensaje?.texto : mensaje;
+
   return (
     <form
       className="grid gap-6 rounded-[2rem] border border-rose-100 bg-white/95 p-6 shadow-lg shadow-rose-100/30 animate-fade-in"
@@ -103,9 +107,15 @@ export default function Formulario({
         </button>
       </div>
 
-      {mensaje ? (
-        <p className="rounded-[1.5rem] bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-200">
-          {mensaje}
+      {textoMensaje ? (
+        <p
+          className={`rounded-[1.5rem] px-4 py-3 text-sm ring-1 ${
+            esExito
+              ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+              : "bg-rose-50 text-rose-700 ring-rose-200"
+          }`}
+        >
+          {textoMensaje}
         </p>
       ) : null}
     </form>
