@@ -1,0 +1,39 @@
+{
+  "contactos": [
+    {
+      "id": "1",
+      "nombre": "Laura Gómez",
+      "telefono": "3001234567"
+    },
+    {
+      "nombre": "paulina",
+      "telefono": "3023391147",
+      "id": "WaNlNHu6Im4"
+    },
+    {
+      "nombre": "paulina",
+      "apellido": "garzon",
+      "correo": "pgarzon780@gmail.com",
+      "telefono": "3023391147",
+      "etiqueta": "Aprendiz",
+      "id": "kpVc7Oso_ew"
+    },
+    {
+      "nombre": "Paulina",
+      "apellido": "Garzon ",
+      "correo": "pgarzon780@gmail.com",
+      "telefono": "3023391147",
+      "etiqueta": "Aprendiz",
+      "id": "px5b59Vef-U"
+    },
+    {
+      "nombre": "Miguel",
+      "apellido": "Castañeda",
+      "correo": "castamiguel@gmail.com",
+      "telefono": "3002210431",
+      "etiqueta": "AMIG@",
+      "id": "YdT_LBoXFyU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
